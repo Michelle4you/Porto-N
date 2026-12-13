@@ -1,0 +1,1125 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NASIK | Portofolio Muhammad Nasik Khoirulanam</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* =========================================
+       1. TEMA UNGU-HITAM & VARIABEL WARNA
+    ========================================= */
+    :root {
+      --bg-dark: #07040d;
+      --card-bg: rgba(18, 10, 32, 0.84);
+      --card-border: rgba(192, 132, 252, 0.32);
+      --accent-purple: #c084fc;
+      --accent-pink: #e879f9;
+      --accent-cyan: #38bdf8;
+      --text-main: #f5f3ff;
+      --text-muted: #c4b5fd;
+      --font-display: 'Orbitron', sans-serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: radial-gradient(circle at 20% 12%, #2b1246 0%, #130824 48%, #06030b 100%);
+      color: var(--text-main);
+      font-family: var(--font-body);
+      line-height: 1.7;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    #butterflyCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* =========================================
+       2. LOADING SCREEN PEMBUKA
+    ========================================= */
+    #loader {
+      position: fixed;
+      inset: 0;
+      background: #06030b;
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      transition: opacity 0.6s ease, visibility 0.6s ease;
+    }
+
+    #loader.hidden {
+      opacity: 0;
+      visibility: hidden;
+    }
+
+    .loader-logo {
+      font-family: var(--font-display);
+      font-size: 2.2rem;
+      font-weight: 900;
+      letter-spacing: 6px;
+      color: var(--accent-purple);
+      text-shadow: 0 0 22px rgba(192, 132, 252, 0.75);
+      animation: pulseGlow 1.5s infinite alternate;
+    }
+
+    .loader-bar {
+      width: 180px;
+      height: 3px;
+      background: rgba(255, 255, 255, 0.1);
+      margin-top: 16px;
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    .loader-progress {
+      width: 0%;
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent-purple), var(--accent-pink), var(--accent-cyan));
+      animation: loadLine 1.1s ease forwards;
+    }
+
+    @keyframes loadLine {
+      to { width: 100%; }
+    }
+
+    @keyframes pulseGlow {
+      from { opacity: 0.65; transform: scale(0.98); }
+      to { opacity: 1; transform: scale(1.02); }
+    }
+
+    /* =========================================
+       3. NAVIGASI UTAMA
+    ========================================= */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(10, 5, 20, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--card-border);
+    }
+
+    .nav-container {
+      position: relative;
+      z-index: 1;
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 12px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand {
+      font-family: var(--font-display);
+      font-size: 1.3rem;
+      font-weight: 900;
+      letter-spacing: 2.5px;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .brand span {
+      color: var(--accent-purple);
+      text-shadow: 0 0 12px rgba(192, 132, 252, 0.65);
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      list-style: none;
+      gap: 6px;
+    }
+
+    .nav-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--text-muted);
+      font-family: var(--font-display);
+      font-size: 0.72rem;
+      letter-spacing: 0.8px;
+      padding: 7px 11px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      white-space: nowrap;
+    }
+
+    .nav-btn:hover, .nav-btn.active {
+      color: #fff;
+      background: rgba(168, 85, 247, 0.18);
+      border-color: rgba(192, 132, 252, 0.55);
+      box-shadow: 0 0 15px rgba(168, 85, 247, 0.28);
+    }
+
+    .menu-toggle {
+      display: none;
+      background: transparent;
+      border: 1px solid var(--card-border);
+      color: var(--accent-purple);
+      font-size: 1.25rem;
+      padding: 5px 11px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    /* =========================================
+       4. KONTAINER HALAMAN & TRANSISI
+    ========================================= */
+    main {
+      position: relative;
+      z-index: 1;
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 24px 20px 80px;
+    }
+
+    .page-section {
+      display: none;
+      animation: fadeSlideIn 0.5s ease forwards;
+    }
+
+    .page-section.active {
+      display: block;
+    }
+
+    @keyframes fadeSlideIn {
+      from {
+        opacity: 0;
+        transform: translateY(16px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* =========================================
+       5. BANNER VIDEO ANIME
+    ========================================= */
+    .anime-banner {
+      position: relative;
+      width: 100%;
+      height: 270px;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid rgba(192, 132, 252, 0.42);
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.65), 0 0 24px rgba(168, 85, 247, 0.22);
+      margin-bottom: 24px;
+      background: #0b0514;
+    }
+
+    .anime-banner video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      filter: contrast(1.06) saturate(1.12);
+    }
+
+    .banner-fade {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: linear-gradient(
+        to bottom,
+        rgba(10, 5, 20, 0.02) 0%,
+        rgba(10, 5, 20, 0.08) 65%,
+        rgba(10, 5, 20, 0.72) 100%
+      );
+    }
+
+    /* =========================================
+       6. HALAMAN BERANDA
+    ========================================= */
+    .hero-box {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 6px 0 20px;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 20px;
+      background: rgba(168, 85, 247, 0.16);
+      border: 1px solid rgba(192, 132, 252, 0.45);
+      color: #e9d5ff;
+      font-family: var(--font-display);
+      font-size: 0.75rem;
+      letter-spacing: 2px;
+      margin-bottom: 14px;
+      animation: floatY 3.5s ease-in-out infinite;
+    }
+
+    @keyframes floatY {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.1rem, 5.5vw, 3.6rem);
+      font-weight: 900;
+      letter-spacing: 4px;
+      line-height: 1.15;
+      margin-bottom: 10px;
+      background: linear-gradient(90deg, #ffffff, var(--accent-purple), var(--accent-cyan));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-subtitle {
+      font-size: clamp(1rem, 2.5vw, 1.2rem);
+      color: var(--text-main);
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .typing-wrapper {
+      font-family: var(--font-display);
+      font-size: 0.9rem;
+      color: var(--accent-pink);
+      min-height: 26px;
+      margin-bottom: 24px;
+      letter-spacing: 1px;
+    }
+
+    .cursor {
+      display: inline-block;
+      width: 2px;
+      background-color: var(--accent-purple);
+      animation: blink 0.8s infinite;
+    }
+
+    @keyframes blink {
+      0%, 50% { opacity: 1; }
+      51%, 100% { opacity: 0; }
+    }
+
+    .cta-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 28px;
+      background: linear-gradient(135deg, rgba(168, 85, 247, 0.28), rgba(56, 189, 248, 0.16));
+      border: 1px solid var(--accent-purple);
+      color: #fff;
+      font-family: var(--font-display);
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 0 22px rgba(168, 85, 247, 0.28);
+    }
+
+    .cta-btn:hover {
+      background: var(--accent-purple);
+      color: #090412;
+      transform: translateY(-3px);
+      box-shadow: 0 0 32px rgba(192, 132, 252, 0.65);
+    }
+
+    /* =========================================
+       7. HALAMAN PERKENALAN (ACCORDION INTERAKTIF)
+    ========================================= */
+    .section-header {
+      margin-bottom: 24px;
+      border-left: 4px solid var(--accent-purple);
+      padding-left: 16px;
+    }
+
+    .section-header h2 {
+      font-family: var(--font-display);
+      font-size: clamp(1.4rem, 3.5vw, 2rem);
+      letter-spacing: 2px;
+      color: #fff;
+    }
+
+    .section-header p {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      margin-top: 4px;
+    }
+
+    .profile-cards {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .info-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 14px;
+      overflow: hidden;
+      backdrop-filter: blur(10px);
+      transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .info-card:hover {
+      border-color: rgba(192, 132, 252, 0.65);
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.5), 0 0 16px rgba(168, 85, 247, 0.18);
+    }
+
+    .card-header {
+      padding: 18px 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      user-select: none;
+      background: rgba(255, 255, 255, 0.02);
+    }
+
+    .card-title {
+      font-family: var(--font-display);
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      color: var(--accent-purple);
+    }
+
+    .card-icon {
+      font-family: var(--font-display);
+      color: var(--accent-pink);
+      font-size: 1.1rem;
+      transition: transform 0.35s ease;
+    }
+
+    .info-card.open .card-icon {
+      transform: rotate(180deg);
+    }
+
+    .card-body {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.45s cubic-bezier(0.25, 0.8, 0.25, 1), padding 0.35s ease;
+      padding: 0 22px;
+    }
+
+    .info-card.open .card-body {
+      max-height: 850px;
+      padding: 4px 22px 22px;
+    }
+
+    .card-body p {
+      margin-bottom: 14px;
+      color: var(--text-main);
+      font-size: 0.98rem;
+    }
+
+    .card-body p:last-child {
+      margin-bottom: 0;
+    }
+
+    .custom-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .custom-list li {
+      position: relative;
+      padding-left: 22px;
+      color: var(--text-main);
+      font-size: 0.98rem;
+    }
+
+    .custom-list li::before {
+      content: "▹";
+      position: absolute;
+      left: 0;
+      color: var(--accent-pink);
+      font-weight: bold;
+    }
+
+    /* =========================================
+       8. HALAMAN TUGAS & KELAS 11
+    ========================================= */
+    .grid-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+    }
+
+    .nav-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 14px;
+      padding: 24px;
+      backdrop-filter: blur(10px);
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+
+    .nav-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--accent-purple);
+      box-shadow: 0 10px 25px rgba(168, 85, 247, 0.22);
+    }
+
+    .nav-card h3 {
+      font-family: var(--font-display);
+      color: var(--accent-purple);
+      margin-bottom: 8px;
+      font-size: 1.15rem;
+    }
+
+    .nav-card p {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+    }
+
+    .category-tabs {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+
+    .cat-btn {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 14px;
+      padding: 18px 20px;
+      color: var(--text-main);
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .cat-btn:hover, .cat-btn.active {
+      border-color: var(--accent-purple);
+      box-shadow: 0 0 20px rgba(168, 85, 247, 0.25);
+      background: rgba(28, 15, 48, 0.92);
+    }
+
+    .cat-btn.active.umum-btn {
+      border-color: var(--accent-cyan);
+      box-shadow: 0 0 20px rgba(56, 189, 248, 0.22);
+    }
+
+    .cat-title {
+      font-family: var(--font-display);
+      font-size: 0.95rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      color: var(--accent-purple);
+    }
+
+    .cat-btn.umum-btn .cat-title {
+      color: var(--accent-cyan);
+    }
+
+    .cat-sub {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .cat-arrow {
+      font-family: var(--font-display);
+      color: var(--accent-purple);
+      transition: transform 0.35s ease;
+    }
+
+    .cat-btn.active .cat-arrow {
+      transform: rotate(180deg);
+    }
+
+    .flag-panel {
+      transform-origin: top center;
+      perspective: 1000px;
+      overflow: hidden;
+      max-height: 0;
+      opacity: 0;
+      transform: rotateX(-75deg) translateY(-18px) scaleY(0.8);
+      transition:
+        max-height 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.4s ease,
+        transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: none;
+    }
+
+    .flag-panel.open {
+      max-height: 1600px;
+      opacity: 1;
+      transform: rotateX(0deg) translateY(0px) scaleY(1);
+      pointer-events: auto;
+    }
+
+    .flag-panel.closing {
+      max-height: 0;
+      opacity: 0;
+      transform: rotateX(70deg) translateY(-22px) scaleY(0.75);
+      transition:
+        max-height 0.42s cubic-bezier(0.55, 0.06, 0.68, 0.19),
+        opacity 0.3s ease,
+        transform 0.42s cubic-bezier(0.55, 0.06, 0.68, 0.19);
+    }
+
+    .mapel-box {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 16px;
+      padding: 22px;
+      backdrop-filter: blur(10px);
+    }
+
+    .mapel-box-header {
+      font-family: var(--font-display);
+      font-size: 1rem;
+      letter-spacing: 1.5px;
+      color: var(--accent-purple);
+      margin-bottom: 16px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(192, 132, 252, 0.24);
+    }
+
+    .mapel-box.umum-box .mapel-box-header {
+      color: var(--accent-cyan);
+      border-bottom-color: rgba(56, 189, 248, 0.24);
+    }
+
+    .mapel-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+    }
+
+    .mapel-link {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 16px;
+      border-radius: 11px;
+      text-decoration: none;
+      color: var(--text-main);
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(196, 181, 253, 0.18);
+      font-weight: 600;
+      font-size: 0.94rem;
+      transition: all 0.28s ease;
+    }
+
+    .mapel-link:hover {
+      border-color: var(--accent-purple);
+      color: var(--accent-purple);
+      background: rgba(192, 132, 252, 0.1);
+      transform: translateY(-2px);
+    }
+
+    .mapel-box.umum-box .mapel-link:hover {
+      border-color: var(--accent-cyan);
+      color: var(--accent-cyan);
+      background: rgba(56, 189, 248, 0.1);
+    }
+
+    /* =========================================
+       9. RESPONSIF UNTUK LAYAR HP
+    ========================================= */
+    @media (max-width: 768px) {
+      .menu-toggle {
+        display: block;
+      }
+
+      .nav-links {
+        display: none;
+        flex-direction: column;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background: rgba(10, 5, 20, 0.96);
+        border-bottom: 1px solid var(--card-border);
+        padding: 14px 20px;
+      }
+
+      .nav-links.show {
+        display: flex;
+      }
+
+      .nav-btn {
+        text-align: left;
+        width: 100%;
+        padding: 12px 14px;
+      }
+
+      .anime-banner {
+        height: 200px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- LAYAR LOADING PEMBUKA -->
+  <div id="loader">
+    <div class="loader-logo">NASIK</div>
+    <div class="loader-bar"><div class="loader-progress"></div></div>
+  </div>
+
+  <!-- ANIMASI KUPU-KUPU UNGU-BIRU -->
+  <canvas id="butterflyCanvas"></canvas>
+
+  <!-- NAVIGASI UTAMA -->
+  <header>
+    <div class="nav-container">
+      <div class="brand" onclick="navigateTo('beranda')">
+        <span>//</span> NASIK
+      </div>
+      <button class="menu-toggle" onclick="toggleMobileMenu()" aria-label="Menu">☰</button>
+      <ul class="nav-links" id="navLinks">
+        <li><button class="nav-btn active" data-target="beranda" onclick="navigateTo('beranda')">BERANDA</button></li>
+        <li><button class="nav-btn" data-target="perkenalan" onclick="navigateTo('perkenalan')">PERKENALAN</button></li>
+        <li><button class="nav-btn" data-target="tugas" onclick="navigateTo('tugas')">TUGAS</button></li>
+        <li><button class="nav-btn" data-target="kelas11" onclick="navigateTo('kelas11')">KELAS 11</button></li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- KONTEN UTAMA -->
+  <main>
+
+    <!-- 1. HALAMAN BERANDA -->
+    <section id="beranda" class="page-section active">
+      <div class="anime-banner">
+        <video id="bannerVideo" autoplay loop muted playsinline>
+          <source src="https://michelle4you.github.io/Porto-N/ssstik.io_1797140505299.mp4" type="video/mp4">
+        </video>
+        <div class="banner-fade"></div>
+      </div>
+
+      <div class="hero-box">
+        <div class="hero-badge">SMK NEGERI 3 JEPARA • XI TJKT</div>
+        <h1 class="hero-title">NASIK</h1>
+        <p class="hero-subtitle">Muhammad Nasik Khoirulanam</p>
+        <div class="typing-wrapper">
+          <span id="typingText"></span><span class="cursor">|</span>
+        </div>
+        <button class="cta-btn" onclick="navigateTo('perkenalan')">
+          PERKENALAN <span>→</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- 2. HALAMAN PERKENALAN -->
+    <section id="perkenalan" class="page-section">
+      <div class="section-header">
+        <h2>PERKENALAN</h2>
+        <p>Klik setiap bagian di bawah untuk membuka atau menutup detail.</p>
+      </div>
+
+      <div class="profile-cards">
+
+        <!-- 01 // ABOUT ME -->
+        <div class="info-card open">
+          <div class="card-header" onclick="toggleCard(this)">
+            <span class="card-title">01 // ABOUT ME</span>
+            <span class="card-icon">▼</span>
+          </div>
+          <div class="card-body">
+            <p>Halo, saya Muhammad Nasik Khoirulanam, seorang siswa kelas XI TJKT 2 di SMK Negeri 3 Jepara.</p>
+            <p>Saya memiliki ketertarikan pada dunia Teknologi Informasi, khususnya Networking dan IT System Administration. Saya senang mempelajari bagaimana jaringan komputer bekerja, melakukan konfigurasi, serta memahami sistem yang digunakan dalam sebuah jaringan.</p>
+            <p>Bagi saya, belajar di bidang IT bukan hanya tentang memahami teori, tetapi juga tentang mencoba, melakukan praktik, dan terus mencari tahu hal-hal baru. Karena itu, saya terus mengembangkan kemampuan saya melalui pembelajaran dan berbagai proyek yang saya kerjakan.</p>
+          </div>
+        </div>
+
+        <!-- 02 // RIWAYAT PENDIDIKAN -->
+        <div class="info-card open">
+          <div class="card-header" onclick="toggleCard(this)">
+            <span class="card-title">02 // RIWAYAT PENDIDIKAN</span>
+            <span class="card-icon">▼</span>
+          </div>
+          <div class="card-body">
+            <ul class="custom-list">
+              <li>TK Perwanida Kauman</li>
+              <li>SD Negeri 1 Panggang</li>
+              <li>SMP Negeri 2 Jepara</li>
+              <li>SMK Negeri 3 Jepara — TJKT</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- 03 // MINAT TEKNOLOGI -->
+        <div class="info-card open">
+          <div class="card-header" onclick="toggleCard(this)">
+            <span class="card-title">03 // MINAT TEKNOLOGI</span>
+            <span class="card-icon">▼</span>
+          </div>
+          <div class="card-body">
+            <p>Bidang yang menjadi minat saya:</p>
+            <ul class="custom-list">
+              <li>Networking</li>
+              <li>IT System Administration</li>
+              <li>Teknologi jaringan komputer</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- 04 // MY FUTURE GOALS -->
+        <div class="info-card open">
+          <div class="card-header" onclick="toggleCard(this)">
+            <span class="card-title">04 // MY FUTURE GOALS</span>
+            <span class="card-icon">▼</span>
+          </div>
+          <div class="card-body">
+            <p>Saat ini saya terus belajar dan mengembangkan kemampuan di bidang Networking dan IT System Administration sebagai bekal untuk melanjutkan pendidikan maupun memasuki dunia kerja di bidang IT.</p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 3. HALAMAN TUGAS -->
+    <section id="tugas" class="page-section">
+      <div class="section-header">
+        <h2>TUGAS</h2>
+        <p>Daftar tugas sekolah dan navigasi menuju Kelas 11.</p>
+      </div>
+
+      <div class="grid-cards">
+        <div class="nav-card" onclick="navigateTo('kelas11')">
+          <h3>KELAS 11 →</h3>
+          <p>Kumpulan tugas dan materi mapel keahlian & umum Kelas 11.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. HALAMAN KELAS 11 -->
+    <section id="kelas11" class="page-section">
+      <div class="section-header">
+        <h2>KELAS 11</h2>
+        <p>Pilih kategori mapel untuk membuka daftar seperti bendera turun ke bawah.</p>
+      </div>
+
+      <div class="category-tabs">
+        <button class="cat-btn" id="btn-keahlian" onclick="toggleMapelCategory('keahlian')">
+          <div>
+            <div class="cat-title">MAPEL KEAHLIAN</div>
+            <div class="cat-sub">ASJ, Pemograman Dasar, Keamanan Jaringan, TJKN</div>
+          </div>
+          <span class="cat-arrow">▼</span>
+        </button>
+
+        <button class="cat-btn umum-btn" id="btn-umum" onclick="toggleMapelCategory('umum')">
+          <div>
+            <div class="cat-title">MAPEL UMUM</div>
+            <div class="cat-sub">KIK, Bahasa Inggris, Sejarah, Bahasa Jawa, MTK, PJOK, Bahasa Indo, BK, PPKN, PAI</div>
+          </div>
+          <span class="cat-arrow">▼</span>
+        </button>
+      </div>
+
+      <!-- PANEL MAPEL KEAHLIAN -->
+      <div class="flag-panel" id="panel-keahlian">
+        <div class="mapel-box">
+          <div class="mapel-box-header">MAPEL KEAHLIAN — KELAS 11</div>
+          <div class="mapel-list">
+            <a class="mapel-link" href="https://sites.google.com/view/mnasikkhoirulanam/tugas/kelas-11/asj" target="_blank" rel="noopener noreferrer">
+              <span>ASJ</span><span>→</span>
+            </a>
+            <a class="mapel-link" href="https://sites.google.com/view/mnasikkhoirulanam/tugas/kelas-11/pemograman-dasar" target="_blank" rel="noopener noreferrer">
+              <span>Pemograman Dasar</span><span>→</span>
+            </a>
+            <a class="mapel-link" href="https://sites.google.com/view/mnasikkhoirulanam/tugas/kelas-11/keamanan-jaringan" target="_blank" rel="noopener noreferrer">
+              <span>Keamanan Jaringan</span><span>→</span>
+            </a>
+            <a class="mapel-link" href="https://sites.google.com/view/mnasikkhoirulanam/tugas/kelas-11/tjkn" target="_blank" rel="noopener noreferrer">
+              <span>TJKN</span><span>→</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- PANEL MAPEL UMUM -->
+      <div class="flag-panel" id="panel-umum">
+        <div class="mapel-box umum-box">
+          <div class="mapel-box-header">MAPEL UMUM — KELAS 11</div>
+          <div class="mapel-list">
+            <a class="mapel-link" href="https://sites.google.com/view/mnasikkhoirulanam/tugas/kelas-11/kik" target="_blank" rel="noopener noreferrer">
+              <span>KIK</span><span>→</span>
+            </a>
+            <a class="mapel-link" href="https://sites.google.com/view/mnasikkhoirulanam/tugas/kelas-11/bahasa-inggris" target="_blank" rel="noopener noreferrer">
+              <span>Bahasa Inggris</span><span>→</span>
+            </a>
+            <a class="mapel-link" href="https://sites.google.com/view/mnasikkhoirulanam/tugas/kelas-11/sejarah" target="_blank" rel="noopener noreferrer">
+              <span>Sejarah</span><span>→</span>
+            </a>
+            <a class="mapel-link" href="https://sites.google.com/view/mnasikkhoirulanam/tugas/kelas-11/bahasa-jawa" target="_blank" rel="noopener noreferrer">
+              <span>Bahasa Jawa</span><span>→</span>
+            </a>
+            <a class="mapel-link" href="https://sites.google.com/view/mnasikkhoirulanam/tugas/kelas-11/mtk" target="_blank" rel="noopener noreferrer">
+              <span>MTK</span><span>→</span>
+            </a>
+            <a class="mapel-link" href="https://sites.google.com/view/mnasikkhoirulanam/tugas/kelas-11/pjok" target="_blank" rel="noopener noreferrer">
+              <span>PJOK</span><span>→</span>
+            </a>
+            <a class="mapel-link" href="https://sites.google.com/view/mnasikkhoirulanam/tugas/kelas-11/bahasa-indo" target="_blank" rel="noopener noreferrer">
+              <span>Bahasa Indo</span><span>→</span>
+            </a>
+            <a class="mapel-link" href="https://sites.google.com/view/mnasikkhoirulanam/tugas/kelas-11/bk" target="_blank" rel="noopener noreferrer">
+              <span>BK</span><span>→</span>
+            </a>
+            <a class="mapel-link" href="https://sites.google.com/view/mnasikkhoirulanam/tugas/kelas-11/ppkn" target="_blank" rel="noopener noreferrer">
+              <span>PPKN</span><span>→</span>
+            </a>
+            <a class="mapel-link" href="https://sites.google.com/view/mnasikkhoirulanam/tugas/kelas-11/pai" target="_blank" rel="noopener noreferrer">
+              <span>PAI</span><span>→</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <script>
+    // 1. Hilangkan Loading Screen
+    window.addEventListener('load', () => {
+      setTimeout(() => {
+        document.getElementById('loader').classList.add('hidden');
+      }, 900);
+
+      const vid = document.getElementById('bannerVideo');
+      if (vid) {
+        vid.play().catch(() => {});
+      }
+    });
+
+    // 2. Navigasi Antar Halaman
+    function navigateTo(pageId) {
+      document.querySelectorAll('.page-section').forEach(section => {
+        section.classList.remove('active');
+      });
+
+      const targetSection = document.getElementById(pageId);
+      if (targetSection) {
+        targetSection.classList.add('active');
+      }
+
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        btn.classList.remove('active');
+        if (btn.getAttribute('data-target') === pageId) {
+          btn.classList.add('active');
+        }
+      });
+
+      document.getElementById('navLinks').classList.remove('show');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // 3. Toggle Menu HP
+    function toggleMobileMenu() {
+      document.getElementById('navLinks').classList.toggle('show');
+    }
+
+    // 4. Buka/Tutup Kartu di Halaman Perkenalan
+    function toggleCard(headerElement) {
+      const card = headerElement.parentElement;
+      card.classList.toggle('open');
+    }
+
+    // 5. Buka/Tutup Kategori Mapel Kelas 11
+    let activeCategory = null;
+
+    function closePanelUp(panelId, btnId) {
+      const panel = document.getElementById(panelId);
+      const btn = document.getElementById(btnId);
+      if (btn) btn.classList.remove('active');
+      if (panel && panel.classList.contains('open')) {
+        panel.classList.remove('open');
+        panel.classList.add('closing');
+        setTimeout(() => {
+          panel.classList.remove('closing');
+        }, 430);
+      }
+    }
+
+    function openPanelDown(panelId, btnId) {
+      const panel = document.getElementById(panelId);
+      const btn = document.getElementById(btnId);
+      if (!panel) return;
+      panel.classList.remove('closing');
+      void panel.offsetWidth;
+      panel.classList.add('open');
+      if (btn) btn.classList.add('active');
+    }
+
+    function toggleMapelCategory(category) {
+      const isSame = activeCategory === category;
+
+      if (activeCategory === 'keahlian') {
+        closePanelUp('panel-keahlian', 'btn-keahlian');
+      } else if (activeCategory === 'umum') {
+        closePanelUp('panel-umum', 'btn-umum');
+      }
+
+      if (isSame) {
+        activeCategory = null;
+        return;
+      }
+
+      const previousCategory = activeCategory;
+      activeCategory = category;
+      const delay = previousCategory ? 180 : 0;
+      setTimeout(() => {
+        if (category === 'keahlian') {
+          openPanelDown('panel-keahlian', 'btn-keahlian');
+        } else if (category === 'umum') {
+          openPanelDown('panel-umum', 'btn-umum');
+        }
+      }, delay);
+    }
+
+    // 6. Efek Mengetik di Beranda
+    const texts = [
+      "Networking",
+      "IT System Administration",
+      "Teknologi Jaringan Komputer"
+    ];
+    let textIndex = 0;
+    let charIndex = 0;
+    let isDeleting = false;
+    const typingElement = document.getElementById('typingText');
+
+    function typeEffect() {
+      const currentText = texts[textIndex];
+      if (isDeleting) {
+        typingElement.textContent = currentText.substring(0, charIndex - 1);
+        charIndex--;
+      } else {
+        typingElement.textContent = currentText.substring(0, charIndex + 1);
+        charIndex++;
+      }
+
+      let speed = isDeleting ? 50 : 100;
+
+      if (!isDeleting && charIndex === currentText.length) {
+        speed = 1800;
+        isDeleting = true;
+      } else if (isDeleting && charIndex === 0) {
+        isDeleting = false;
+        textIndex = (textIndex + 1) % texts.length;
+        speed = 400;
+      }
+
+      setTimeout(typeEffect, speed);
+    }
+
+    document.addEventListener('DOMContentLoaded', typeEffect);
+
+    // 7. Animasi Kupu-Kupu Ungu-Biru Beterbangan
+    const canvas = document.getElementById('butterflyCanvas');
+    const ctx = canvas.getContext('2d');
+    let butterflies = [];
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    class Butterfly {
+      constructor() {
+        this.reset(true);
+      }
+      reset(initial = false) {
+        this.x = Math.random() * canvas.width;
+        this.y = initial ? Math.random() * canvas.height : canvas.height + 20;
+        this.size = Math.random() * 6 + 5;
+        this.speedY = Math.random() * 0.8 + 0.35;
+        this.speedX = (Math.random() - 0.5) * 0.9;
+        this.wingPhase = Math.random() * Math.PI * 2;
+        this.wingSpeed = Math.random() * 0.14 + 0.08;
+        this.tilt = (Math.random() - 0.5) * 0.5;
+        this.color = Math.random() > 0.35 ? 'rgba(192, 132, 252, 0.72)' : 'rgba(56, 189, 248, 0.65)';
+      }
+      update() {
+        this.y -= this.speedY;
+        this.x += this.speedX + Math.sin(this.wingPhase * 0.5) * 0.35;
+        this.wingPhase += this.wingSpeed;
+        if (this.y < -25 || this.x < -30 || this.x > canvas.width + 30) {
+          this.reset(false);
+        }
+      }
+      draw() {
+        const flap = Math.abs(Math.sin(this.wingPhase)) * 0.85 + 0.15;
+        ctx.save();
+        ctx.translate(this.x, this.y);
+        ctx.rotate(this.tilt);
+        ctx.fillStyle = this.color;
+        ctx.shadowColor = this.color;
+        ctx.shadowBlur = 10;
+
+        // Sayap kiri
+        ctx.beginPath();
+        ctx.ellipse(-this.size * 0.55 * flap, -this.size * 0.25, this.size * 0.65 * flap, this.size * 0.45, -0.35, 0, Math.PI * 2);
+        ctx.ellipse(-this.size * 0.45 * flap, this.size * 0.3, this.size * 0.5 * flap, this.size * 0.35, 0.35, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Sayap kanan
+        ctx.beginPath();
+        ctx.ellipse(this.size * 0.55 * flap, -this.size * 0.25, this.size * 0.65 * flap, this.size * 0.45, 0.35, 0, Math.PI * 2);
+        ctx.ellipse(this.size * 0.45 * flap, this.size * 0.3, this.size * 0.5 * flap, this.size * 0.35, -0.35, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.restore();
+      }
+    }
+
+    for (let i = 0; i < 18; i++) {
+      butterflies.push(new Butterfly());
+    }
+
+    function animateButterflies() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      butterflies.forEach(b => {
+        b.update();
+        b.draw();
+      });
+      requestAnimationFrame(animateButterflies);
+    }
+    animateButterflies();
+  </script>
+</body>
+</html>
